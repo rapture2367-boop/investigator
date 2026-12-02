@@ -1,8 +1,12 @@
 # investigator
 
-Repository for Cloud Agent **data investigation** workflows. The main capability is **dataset profiling**: shape, types, missingness, keys, outliers, and data-quality flags before any deeper analysis.
+Cloud Agent workspace for **Google SecOps case investigation**:
 
-See [AGENTS.md](./AGENTS.md) for agent instructions. Profiling follows the `dataset-profiling` skill.
+- **secops-cases** — SOAR case lifecycle via MCP (installed under [.cursor/skills/secops-cases](.cursor/skills/secops-cases/SKILL.md))
+- **dataset-profiling** — tabular / export data quality (`profile/`)
+- **google-secops-case-json** — dedupe and explain on-disk case JSON exports
+
+See [AGENTS.md](./AGENTS.md) for which skill to use when.
 
 ## Quick start
 
