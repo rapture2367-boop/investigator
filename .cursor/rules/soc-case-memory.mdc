@@ -1,0 +1,12 @@
+---
+description: SOC case memory - historical case lookup and persistence during security investigations
+alwaysApply: true
+---
+# SOC case memory
+
+Applies only to SOC alert/case investigations. Full workflow and record schema: `.cursor/skills/soc-case-memory/SKILL.md`.
+
+- At investigation start, run ONE lookup with identifiers you already have (MCP tool `SEARCH_CASE_HISTORY`, or `python3 .cursor/case-intelligence/case_memory.py lookup --case-id ID --source-system SRC --detection "NAME" --provider "PROVIDER" --host H --hash X --domain D ...`). If it says unavailable, empty or no match, continue normally. Do not repeat lookups every step.
+- History is context, not current evidence. Never adopt a prior verdict, never suppress or close an alert because it recurred, and never treat a shared detection name as identical activity.
+- Investigate and report `REASSESS` (evidence changed since a benign verdict), `PRIOR_MALICIOUS` and `CONFLICTING_HISTORY` flags. Keep contradicting history visible.
+- After the investigation is complete, store it once with `case_memory.py update <record.json>` (or `UPDATE_CASE_MEMORY`). Use only verified values. If completion is not established, use `investigation_status: "incomplete"` and no verdict. Keep confirmed, likely, possible and inconclusive distinct.

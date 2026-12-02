@@ -1,0 +1,35 @@
+{
+  "$comment": "SOC case memory settings. See README.md. data_dir is relative to this directory.",
+  "schema_version": 1,
+  "enabled": true,
+  "data_dir": ".",
+  "allow_data_dir_outside_workspace": false,
+  "retention_days": 730,
+  "lookup": {
+    "max_results": 5,
+    "max_entity_lookups": 24,
+    "time_budget_ms": 1500,
+    "max_diff_reads": 5,
+    "recent_postings": 50
+  },
+  "recurrence": {
+    "min_occurrences": 2,
+    "summary_max_entries": 5000
+  },
+  "write": {
+    "lock_timeout_s": 5,
+    "keep_backups": 10,
+    "fsync": true
+  },
+  "limits": {
+    "max_evidence_items": 15,
+    "max_text_chars": 600,
+    "max_conclusion_chars": 2000,
+    "max_list_items": 50,
+    "max_command_line_chars": 2000
+  },
+  "privacy": {
+    "user_identity": "hash",
+    "redact_secrets": true
+  }
+}
