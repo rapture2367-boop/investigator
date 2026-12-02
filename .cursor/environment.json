@@ -1,4 +1,4 @@
 {
   "name": "investigator",
-  "install": "bash '.cursor/scripts/cloud-agent-install.sh'"
+  "install": "[ ! -d '/agent/repos/investigator' ] || cd '/agent/repos/investigator' || exit $?; bash '.cursor/scripts/cloud-agent-install.sh'"
 }

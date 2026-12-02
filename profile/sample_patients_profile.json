@@ -1,0 +1,80 @@
+{
+  "file": "examples/sample_patients.csv",
+  "profile_scope": {
+    "mode": "complete",
+    "sample_rows": 6,
+    "sampled_fraction": 1.0,
+    "method": "full_load"
+  },
+  "rows": 6,
+  "columns": 5,
+  "grain": {
+    "asserted": "one row per patient visit",
+    "confirmed": false,
+    "violating_groups": 1
+  },
+  "candidate_keys": [],
+  "duplicate_rows": {
+    "count": 1,
+    "share": 0.1667
+  },
+  "columns_detail": [
+    {
+      "name": "patient_id",
+      "dtype": "object",
+      "null_count": 0,
+      "null_share": 0.0,
+      "distinct": 4
+    },
+    {
+      "name": "visit_date",
+      "dtype": "object",
+      "null_count": 1,
+      "null_share": 0.1667,
+      "distinct": 4
+    },
+    {
+      "name": "age",
+      "dtype": "int64",
+      "null_count": 0,
+      "null_share": 0.0,
+      "distinct": 4
+    },
+    {
+      "name": "site_id",
+      "dtype": "object",
+      "null_count": 0,
+      "null_share": 0.0,
+      "distinct": 2
+    },
+    {
+      "name": "outcome",
+      "dtype": "int64",
+      "null_count": 0,
+      "null_share": 0.0,
+      "distinct": 2
+    }
+  ],
+  "flags": [
+    {
+      "severity": "blocker",
+      "columns": [
+        "age"
+      ],
+      "finding": "-1 used as missing sentinel",
+      "evidence": "1 row(s)",
+      "fix": "map -1 to null before any mean",
+      "affects": "age statistics"
+    },
+    {
+      "severity": "high",
+      "columns": [
+        "*"
+      ],
+      "finding": "fully duplicated rows",
+      "evidence": "1 row(s), 16.7% of rows",
+      "fix": "drop_duplicates or investigate source export",
+      "affects": "row counts"
+    }
+  ]
+}
