@@ -1,0 +1,20 @@
+# Case data is local and may contain sensitive investigation details. Never commit it.
+index.json
+catalog.jsonl
+audit.jsonl
+.salt
+.lock
+cases/
+alert-fingerprints/
+entities/
+recurring-alerts/
+verdict-history/
+journal/
+inbox/
+quarantine/
+backups/
+exports/
+.rebuild-*/
+.restore-*/
+.old-*
+__pycache__/
